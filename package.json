@@ -1,0 +1,30 @@
+{
+  "name": "latex-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Collaborative LaTeX editor for the web",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "build": "npm run build -w @latex-studio/web && npm run build -w @latex-studio/api",
+    "db:generate": "npm run db:generate -w @latex-studio/api",
+    "db:migrate": "npm run db:migrate -w @latex-studio/api",
+    "db:push": "npm run db:push -w @latex-studio/api",
+    "db:seed": "npm run db:seed -w @latex-studio/api",
+    "dev": "concurrently -n api,web -c green,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev -w @latex-studio/api",
+    "dev:web": "npm run dev -w @latex-studio/web",
+    "setup": "npm install && npm run db:generate && npm run db:push && npm run db:seed",
+    "start": "npm run start -w @latex-studio/api",
+    "test": "npm run test:smoke",
+    "test:smoke": "node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
